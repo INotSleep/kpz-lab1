@@ -1,0 +1,17 @@
+FROM golang:1.27 AS build
+
+WORKDIR /src
+
+COPY app/go.mod app/go.sum ./
+RUN go mod download
+
+COPY app/ ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/kpz-app .
+
+FROM alpine:3.20
+
+COPY --from=build /out/kpz-app /usr/local/bin/kpz-app
+
+USER nobody
+EXPOSE 5179
+CMD ["/usr/local/bin/kpz-app"]

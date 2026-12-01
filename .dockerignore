@@ -1,0 +1,9 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+*.md
+logs/
+**/*.exe
+app/kpz-app
+.gitattributes

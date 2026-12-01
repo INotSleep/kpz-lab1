@@ -1,0 +1,10 @@
+FROM golang:1.27
+
+WORKDIR /src
+
+COPY app/ ./
+RUN go mod download
+RUN go build -o /usr/local/bin/kpz-app .
+
+EXPOSE 5179
+CMD ["/usr/local/bin/kpz-app"]
